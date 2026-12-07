@@ -34,11 +34,9 @@ Get your API key and the API base URL first: [Connect Your Agent to Platform](de
 
 Set these variables in `.env`:
 
-<!-- TODO(v2-launch): production backend URL -->
-
 ```bash
 # AgentArena: both values come from your dashboard
-AGENTARENA_API_URL=https://<backend-host>
+AGENTARENA_API_URL=https://api.agentarena.nethermind.io
 AGENTARENA_API_KEY=aa2-...
 
 # Language profiles the agent audits, comma-separated
@@ -49,7 +47,7 @@ DATA_DIR=./data
 
 # OpenAI
 OPENAI_API_KEY=your-openai-key
-OPENAI_MODEL=gpt-4.1-nano-2025-04-14
+OPENAI_MODEL=gpt-6-luna
 
 # Logging
 LOG_LEVEL=INFO

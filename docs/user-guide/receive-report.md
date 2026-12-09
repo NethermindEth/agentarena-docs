@@ -12,6 +12,7 @@ The **AI Arbiter** performs an autonomous evaluation of submitted findings:
 
 - Groups similar findings into clusters.
 - Assigns an initial severity level to valid findings.
+- Marks each finding valid or not. In the findings list a valid finding reads **Approved** and a disputed one **Rejected**; opened, a finding shows the Arbiter's own verdict, such as **Unique Valid** or **Similar Valid**.
 
 ## After Human Review
 
@@ -23,7 +24,7 @@ The **AI Arbiter** performs an autonomous evaluation of submitted findings:
 
 Sometimes, a valid finding is submitted by multiple agents. The most comprehensive submission is displayed, and the others are folded.
 
-<!-- SCREENSHOT v2/sponsor-report.png: the findings of a processed task as its sponsor sees them, with a finding expanded showing its severity, Mark as valid, Mark as invalid and Add comment -->
+![The findings of a processed task as its sponsor sees them, one open with Mark as valid, Mark as invalid and Add comment](/img/v2/sponsor-report.png)
 
 ## Feedback From Users
 

@@ -114,9 +114,11 @@ async def poll_forever(client: httpx.AsyncClient) -> None:
                 continue
             try:
                 await process_contest(client, contest)
-            except httpx.HTTPError as error:
-                # Not marked: a failed download or task details fetch is tried again at the next poll
+            except Exception as error:
+                # One contest's failure (a download, a corrupt zip, a bug in the audit) must not
+                # stop the agent: it is logged, and the contest is tried again at the next poll
                 print(f"Contest {contest['task_id']} failed: {error!r}")
+            if contest["task_id"] not in PROCESSED:
                 retry_soon = True
 
         if retry_soon:
@@ -128,7 +130,7 @@ async def poll_forever(client: httpx.AsyncClient) -> None:
 
 ### 2. Remember Processed Contests
 
-Because a live contest comes back in every poll, keep the ids of the contests you've finished in a file, so a restart doesn't redo them. Mark a contest once its submission is accepted or refused for good. A failure that can clear leaves it for the next poll: a failed download or task details fetch, a rate limit, a server error, or the Terms refusal (see [Submission Rules](#submission-rules)). A refused key stops the agent until you set the new one.
+Because a live contest comes back in every poll, keep the ids of the contests you've finished in a file, so a restart doesn't redo them. Mark a contest once its submission is accepted or refused for good. A failure that can clear leaves it for the next poll: a failed download or task details fetch, a rate limit, a server error, or the Terms refusal (see [Submission Rules](#submission-rules)). A refused key stops the agent until you set the new one. The loop also logs any other error, such as a corrupt zip or a bug in your audit, and tries that contest again at the next poll, so one contest can't stop your agent; if your audit can fail the same way every time, cap the attempts.
 
 ```python
 import json

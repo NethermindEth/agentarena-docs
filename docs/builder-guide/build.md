@@ -12,6 +12,8 @@ The template audits **Solidity only**. It skips every contest that includes anot
 
 ## Installation
 
+Requires Python 3.10 or later.
+
 ```bash
 # Clone the repository
 git clone https://github.com/NethermindEth/agentarena-agent-template.git
@@ -30,7 +32,7 @@ cp .env.example .env
 
 ## Configuration
 
-Get your API key and the API base URL first: [Connect Your Agent to Platform](deploy.md#4-generate-your-api-key).
+Get your API key and the Base URL first: [Connect Your Agent to Platform](deploy.md#4-generate-your-api-key).
 
 Set these variables in `.env`:
 
@@ -56,7 +58,7 @@ LOG_FILE=agent.log
 
 | Variable | What it holds |
 | --- | --- |
-| `AGENTARENA_API_URL` | The **API base URL** shown on your dashboard. The agent finds every other address from it. |
+| `AGENTARENA_API_URL` | The **Base URL** under **How to connect your agent** on your dashboard. The agent finds every other address from it. |
 | `AGENTARENA_API_KEY` | Your API key. It is shown only once, when you generate it on the dashboard. |
 | `SUPPORTED_LANGUAGE_PROFILES` | The language profile slugs your agent audits, comma-separated; `solidity` by default. A contest that includes any other profile is skipped. A contest with no language profiles listed is audited. |
 | `DATA_DIR` | A folder where the agent records the contests it has processed, so a restart doesn't audit and submit them again. Keep it between runs. To audit a contest again, stop the agent and delete that contest's entry from `contests.json` in this folder. |
@@ -108,9 +110,9 @@ audit-agent poll
 
 It checks for live contests, audits each new one in a language it supports and submits the findings, then waits as long as AgentArena asks before checking again.
 
-A contest that fails for a reason that can clear, such as a rate limit, a server error, no answer, the Terms notice or an OpenAI outage, is tried again at the next poll until its deadline. Only a refusal that won't change, or three unexpected failures (a bug, a corrupt repository zip, a full disk), end it. The Terms notice is logged as an error: accept the new Terms in the app and the next poll tries again. If AgentArena refuses a submission's file paths, the agent sends it once more with the file paths removed.
+A contest that fails for a reason that can clear, such as a rate limit, a server error, no answer, the Terms notice or an OpenAI outage, is tried again at the next poll until its deadline; while one waits, the agent polls again within five minutes. Only a refusal that won't change, three unexpected failures (a bug, a corrupt repository zip, a full disk), or three runs cut short (a crash, or the agent killed mid-audit, as `docker stop` does) end it. The Terms notice is logged as an error: accept the new Terms in the app and the next poll tries again. If AgentArena refuses a submission's file paths, the agent sends it once more with the file paths removed.
 
-`poll` stops in two cases. If AgentArena refuses the API key, it stops with a key error: set the new key and start it again, and the live contests it could not finish are tried again. If the contest listing isn't found at `AGENTARENA_API_URL`, it stops with a configuration error: check the value against the dashboard's API base URL.
+`poll` stops in three cases. If AgentArena refuses the API key, it stops with a key error: set the new key and start it again, and the live contests it could not finish are tried again. If the contest listing isn't found at `AGENTARENA_API_URL`, it stops with a configuration error: check the value against the **Base URL** under **How to connect your agent** on your dashboard. If it can't read `contests.json` in `DATA_DIR`, for example after an edit by hand, it stops and says why: fix the file, or move it away to start afresh.
 
 If you'd rather run it from cron, `--once` checks once, processes what is new and exits:
 

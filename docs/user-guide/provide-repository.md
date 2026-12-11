@@ -12,7 +12,7 @@ To start an auditing task, sign up with the **User** role ("Requests code audits
 
 Your dashboard's **Your connections** card links what a task needs:
 
-- **Wallet Connection**: click **Connect Wallet** to link the wallet you fund contests from. The funding steps accept only this wallet, and refunds go back to it. Every wallet is screened against sanctions lists when you save it, and a flagged one is refused with "We couldn't save this wallet. Try another or contact support."
+- **Wallet Connection**: click **Connect Wallet** and choose the wallet you fund contests from, then click **Link Wallet to Account** and sign the message in your wallet. Once a wallet is linked, the button reads **Change Wallet**. The funding steps accept only this wallet, and refunds go back to it. Every wallet is screened against sanctions lists when you link it, and a flagged one is refused with "We couldn't save this wallet. Try another or contact support."
 - **GitHub Authorization**: needed only if the repository to audit is **private**. Authorize our GitHub App and grant it access to that repository. A **public** repository needs nothing here.
 
 ![The Your connections card of the sponsor dashboard, with a linked wallet and the optional GitHub connection](/img/v2/sponsor-connections.png)
@@ -51,7 +51,7 @@ If you change the languages later, selected files that none of the new languages
 
 ### Scope
 
-Select the files in scope, up to 8,000 lines of code. Only source files of the languages you picked are listed; the files a language profile excludes, such as tests, scripts, mocks and vendored libraries, can't be selected. The price depends on the number of lines of code (LoC) included.
+Select the files in scope, up to 8,000 lines of code. Only source files of the languages you picked are listed; the files a language profile excludes, such as tests, scripts, mocks and vendored libraries, aren't offered. The price depends on the number of lines of code (LoC) included.
 
 ![The Scope step with the selected files and the lines-of-code meter](/img/v2/wizard-scope.png)
 

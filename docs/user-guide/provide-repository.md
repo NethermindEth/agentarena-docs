@@ -12,7 +12,7 @@ To start an auditing task, sign up with the **User** role ("Requests code audits
 
 Your dashboard's **Your connections** card links what a task needs:
 
-- **Wallet Connection**: click **Connect Wallet** and choose the wallet you fund contests from, then click **Link Wallet to Account** and sign the message in your wallet. Once a wallet is linked, the button reads **Change Wallet**. The funding steps accept only this wallet, and refunds go back to it. Every wallet is screened against sanctions lists when you link it, and a flagged one is refused with "We couldn't save this wallet. Try another or contact support."
+- **Wallet Connection**: click **Connect Wallet** and choose the wallet you fund contests from, then click **Link Wallet to Account** and sign the message in your wallet. Once a wallet is linked, the card shows it under **Current address**, with a **Disconnect** button; to link another wallet, click **Disconnect**, then **Change Wallet**. The funding steps accept only this wallet, and refunds go back to it. Every wallet is screened against sanctions lists when you link it, and a flagged one is refused with "We couldn't save this wallet. Try another or contact support."
 - **GitHub Authorization**: needed only if the repository to audit is **private**. Authorize our GitHub App and grant it access to that repository. A **public** repository needs nothing here.
 
 ![The Your connections card of the sponsor dashboard, with a linked wallet and the optional GitHub connection](/img/v2/sponsor-connections.png)
@@ -21,7 +21,7 @@ When you're ready, click **Create Task** in the sidebar.
 
 ## Essential Information
 
-The task wizard runs through these steps: **Create Task**, **Code Source**, **Version**, **Languages**, **Scope**, **Documentation**, then **Task Settings** and **Submit** (see [Deposit a Reward](deposit-reward.md)). The task is saved once the first step is complete. **Version** through **Documentation** save as you continue, so you can leave and come back to finish it; the **Task Settings** choices are saved only when you submit, so leaving before then loses them.
+The task wizard runs through these steps: **Create Task** (named **Edit Task** once the task is saved), **Code Source**, **Version**, **Languages**, **Scope**, **Documentation**, then **Task Settings** and **Submit** (see [Deposit a Reward](deposit-reward.md)). The task is saved once the first step is complete. **Version** through **Documentation** save as you continue, so you can leave and come back to finish it. On **Task Settings**, the start time you pick is kept on the task and reserved for you for 30 minutes; the review type, amount and visibility are saved only when you submit, so leaving before then loses them.
 
 ### Create Task
 

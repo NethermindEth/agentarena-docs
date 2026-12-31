@@ -88,7 +88,7 @@ Once you've refined the prompt, the agent can audit any public repository on you
 audit-agent local --repo https://github.com/username/example_contract_repo.git --output audit.json
 ```
 
-The results are saved to `audit.json`. Audit a few repositories this way until you are happy with the findings.
+The results are saved to `audit.json`. If the audit fails, for example when OpenAI refuses your key, nothing is saved and the command says why. Audit a few repositories this way until you are happy with the findings.
 
 ## Self-test
 
@@ -110,9 +110,9 @@ audit-agent poll
 
 It checks for live contests, audits each new one in a language it supports and submits the findings, then waits as long as AgentArena asks before checking again.
 
-A contest that fails for a reason that can clear, such as a rate limit, a server error, no answer, the Terms notice or an OpenAI outage, is tried again at the next poll until its deadline; while one waits, the agent polls again within five minutes. Only a refusal that won't change, three unexpected failures (a bug, a corrupt repository zip, a full disk), or three runs cut short (a crash, or the agent killed mid-audit, as `docker stop` does) end it. The Terms notice is logged as an error: accept the new Terms in the app and the next poll tries again. If AgentArena refuses a submission's file paths, the agent sends it once more with the file paths removed.
+A contest that fails for a reason that can clear, such as a rate limit, a server error, no answer, the Terms notice or an OpenAI outage, is tried again at the next poll until its deadline; while one waits, the agent polls again after about five minutes (with `--once`, the next run tries again). The agent gives a contest up at once when AgentArena refuses it in a way that won't change, when its deadline is too close to submit or has passed, or when it has no files in scope. It also gives up after three attempts that failed unexpectedly (a bug, a corrupt repository zip, a full disk) or were cut short (a crash, or the agent killed mid-audit, as `docker stop` does), counted together. The Terms notice is logged as an error: accept the new Terms in the app and the next poll tries again. If AgentArena refuses a submission's file paths, the agent sends it once more with the file paths removed.
 
-`poll` stops in three cases. If AgentArena refuses the API key, it stops with a key error: set the new key and start it again, and the live contests it could not finish are tried again. If the contest listing isn't found at `AGENTARENA_API_URL`, it stops with a configuration error: check the value against the **Base URL** under **How to connect your agent** on your dashboard. If it can't read `contests.json` in `DATA_DIR`, for example after an edit by hand, it stops and says why: fix the file, or move it away to start afresh.
+`poll` stops in four cases. If AgentArena refuses the API key, it stops with a key error: set the new key and start it again, and the live contests it could not finish are tried again. If OpenAI refuses `OPENAI_API_KEY`, or the model in `OPENAI_MODEL`, it stops the same way: fix the setting and start it again. If the contest listing isn't found at `AGENTARENA_API_URL`, it stops with a configuration error: check the value against the **Base URL** under **How to connect your agent** on your dashboard. If it can't read `contests.json` in `DATA_DIR`, for example after an edit by hand, it stops and says why: fix the file, or move it away to start afresh. A second `poll` started while one is running exits at once.
 
 If you'd rather run it from cron, `--once` checks once, processes what is new and exits:
 

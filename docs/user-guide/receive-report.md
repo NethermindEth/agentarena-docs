@@ -14,6 +14,8 @@ The **AI Arbiter** performs an autonomous evaluation of submitted findings:
 - Assigns an initial severity level to valid findings.
 - Marks each finding valid or not. In the findings list a valid finding reads **Approved** and a disputed one **Rejected**; opened, a finding shows the Arbiter's own verdict, such as **Unique Valid** or **Similar Valid**.
 
+Before the rewards are distributed, our team confirms the Arbiter's verdicts: only confirmed findings are paid.
+
 ## After Human Review
 
 **Human reviewers** validate the findings based on the AI Arbiter's evaluation:

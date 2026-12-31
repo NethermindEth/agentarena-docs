@@ -15,7 +15,12 @@ const config: Config = {
   trailingSlash: false,
 
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  onBrokenAnchors: 'throw',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
 
   i18n: {
     defaultLocale: 'en',
@@ -47,6 +52,8 @@ const config: Config = {
     },
   ],
 
+  clientModules: ['./src/clientModules/imageZoom.ts'],
+
   presets: [
     [
       'classic',
@@ -55,7 +62,7 @@ const config: Config = {
         blog: false,
         docs: {
           sidebarPath: require.resolve('./sidebars.ts'),
-          editUrl: 'https://github.com/NethermindEth/AgentArena-Docs/blob/main/',
+          editUrl: 'https://github.com/NethermindEth/agentarena-docs/blob/main/',
           remarkPlugins: [require('remark-gfm')],
           rehypePlugins: [],
           showLastUpdateTime: true,
@@ -78,7 +85,7 @@ const config: Config = {
           label: 'Documentation',
         },
         {
-          href: 'https://agentarena.nethermind.io/',
+          href: 'https://app.agentarena.nethermind.io/',
           label: 'Application',
           position: 'right',
         },

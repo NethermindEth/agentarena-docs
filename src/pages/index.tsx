@@ -1,22 +1,12 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import mediumZoom from 'medium-zoom';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-import { ArrowUpRight as LinkIcon, Info } from 'lucide-react';
-import ThemedImage from '@theme/ThemedImage';
+import { ArrowUpRight as LinkIcon } from 'lucide-react';
 import styled from '@emotion/styled';
 import GitHub from '@site/static/img/github.svg';
-import Discord from '@site/static/img/discord.svg';
 import Telegram from '@site/static/img/telegram.svg';
 import HomePageIcon from '@site/static/img/homepage.svg';
-import X from '@site/static/img/x.svg';
-import { MessageCircle } from 'react-feather';
-
-const HeaderWrapper = styled.div`
-  width: 100%;
-  position: relative;
-`;
 
 const HeaderContent = styled.header`
   position: relative;
@@ -28,13 +18,6 @@ const HeaderContent = styled.header`
   max-width: var(--ifm-container-width);
   margin: 0 auto;
   color: var(--ifm-font-color-base);
-`;
-
-const Title = styled.h1`
-  font-weight: 600;
-  font-size: 3rem;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
 `;
 
 const CardGrid = styled.div`
@@ -77,7 +60,6 @@ const StyledLink = styled(Link)`
   }
 `;
 
-// QuickLinks Component
 const QuickLinksSection = styled.div`
   display: flex;
   flex-direction: column;
@@ -154,28 +136,10 @@ const LinkIconWrapper = styled.div`
   opacity: 0.25;
 `;
 
-interface StyledImageProps {
-  sources?: { light: string; dark: string };
-}
-
-const StyledImage = styled(ThemedImage)`
-  position: relative;
-  z-index: -1;
-  width: 100%;
-  object-fit: cover;
-`;
-
 const LinkDescription = styled.p`
   font-size: 0.875rem;
   color: var(--ifm-color-emphasis-600);
   margin: 0.25rem 0 0;
-`;
-
-const QuickLinksTitle = styled.h2`
-  font-weight: 600;
-  font-size: 2rem;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
 `;
 
 const Row = styled.div`
@@ -296,7 +260,7 @@ const itemLinks = [
 const developerLinks = [
   {
     title: 'agentarena-agent-template',
-    href: 'https://github.com/NethermindEth/Agent4rena-agent-template',
+    href: 'https://github.com/NethermindEth/agentarena-agent-template',
     icon: GitHub,
   },
 ];
